@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+group = 'com.swifthaul'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)   // JDK 21
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // REST controllers (Spring MVC + embedded Tomcat + JSON)
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    // Bean validation on request DTOs (@NotNull, @Positive ...) -> HTTP 400
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // JPA + Hibernate + Spring Data repositories
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // JMS client for ActiveMQ Classic (JmsTemplate, @JmsListener)
+    implementation 'org.springframework.boot:spring-boot-starter-activemq'
+    // /actuator/health with database and broker status
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    // Swagger UI (/swagger-ui.html) and /v3/api-docs
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+    implementation 'org.springframework.boot:spring-boot-starter-jackson'
+
+    // MySQL JDBC driver (only needed when the app runs)
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // JUnit 5/6 + Mockito + AssertJ for unit tests
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}

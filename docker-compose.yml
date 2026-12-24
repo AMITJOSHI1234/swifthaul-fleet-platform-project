@@ -1,0 +1,23 @@
+# Start everything the apps need:  docker compose up -d
+# Stop:                            docker compose down      (add -v to wipe the databases)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: swifthaul-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql-data:/var/lib/mysql
+
+  activemq:
+    image: apache/activemq-classic:latest
+    container_name: swifthaul-activemq
+    ports:
+      - "61616:61616"   # broker port used by the apps
+      - "8161:8161"     # web console: http://localhost:8161/admin  (admin / admin)
+
+volumes:
+  mysql-data:

@@ -1,0 +1,4 @@
+rootProject.name = 'swifthaul-fleet-platform'
+
+include 'trip-service'
+include 'maintenance-fuel-service'
