@@ -52,6 +52,12 @@ public class TripService {
             throw new TripRuleException("Vehicle is due for service");
         }
 
+        if (vehicle.getStatus() != VehicleStatus.AVAILABLE) {
+            throw new TripRuleException(
+                    "Vehicle is not available for planning"
+            );
+        }
+
         if (!driver.getLicenseInfo().isValidOn(plannedStart.toLocalDate())) {
             throw new TripRuleException("Driver licence is expired on planned date");
         }

@@ -38,6 +38,17 @@ dependencies {
     // JUnit 5/6 + Mockito + AssertJ for unit tests
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Cucumber BDD testing
+    testImplementation 'io.cucumber:cucumber-java:8.1.0'
+
+// Integrate Cucumber with Spring Boot
+    testImplementation 'io.cucumber:cucumber-spring:8.1.0'
+
+// Run Cucumber using JUnit Platform
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:8.1.0'
+
+// JUnit Platform Suite
+    testImplementation 'org.junit.platform:junit-platform-suite'
 }
 
 tasks.withType(Test).configureEach {

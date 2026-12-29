@@ -75,6 +75,26 @@ public class Vehicle {
         return type;
     }
 
+    public void setRegistration(String registration) {
+        this.registration = registration;
+    }
+
+    public void setType(VehicleType type) {
+        this.type = type;
+    }
+
+    public void setStatus(VehicleStatus status) {
+        this.status = status;
+    }
+
+    public void setOdometerKm(Long odometerKm) {
+        this.odometerKm = odometerKm;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
     public VehicleStatus getStatus() {
         return status;
     }
