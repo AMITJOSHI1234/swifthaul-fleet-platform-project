@@ -31,6 +31,7 @@ dependencies {
     // Swagger UI (/swagger-ui.html) and /v3/api-docs
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
     implementation 'org.springframework.boot:spring-boot-starter-jackson'
+    implementation 'io.micrometer:micrometer-registry-prometheus'
 
     // MySQL JDBC driver (only needed when the app runs)
     runtimeOnly 'com.mysql:mysql-connector-j'
