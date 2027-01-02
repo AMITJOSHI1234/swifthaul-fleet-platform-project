@@ -5,9 +5,10 @@ spring:
   application:
     name: trip-service
   datasource:
-    url: jdbc:mysql://localhost:3306/swifthaul_trips?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: root
-    password: root
+    url: ${DB_URL:jdbc:mysql://localhost:3306/swifthaul_trips}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
   jpa:
     hibernate:
       ddl-auto: validate        # the DDL lives in schema.sql, Hibernate only checks it

@@ -1,0 +1,40 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 006
+      author: amit
+      changes:
+        - addColumn:
+            tableName: drivers
+            columns:
+              - column:
+                  name: license_no
+                  type: VARCHAR(255)
+
+              - column:
+                  name: license_class
+                  type: VARCHAR(255)
+
+              - column:
+                  name: expiry_date
+                  type: DATE
+
+        - addNotNullConstraint:
+            tableName: drivers
+            columnName: license_no
+            columnDataType: VARCHAR(255)
+
+        - addNotNullConstraint:
+            tableName: drivers
+            columnName: license_class
+            columnDataType: VARCHAR(255)
+
+        - addNotNullConstraint:
+            tableName: drivers
+            columnName: expiry_date
+            columnDataType: DATE
+
+        - addUniqueConstraint:
+            tableName: drivers
+            columnNames: license_no
+            constraintName: uk_drivers_license_no

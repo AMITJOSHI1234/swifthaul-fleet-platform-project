@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-vehicles.yaml
+
+  - include:
+      file: db/changelog/changes/002-create-drivers.yaml
+
+  - include:
+      file: db/changelog/changes/003-create-routes.yaml
+
+  - include:
+      file: db/changelog/changes/004-create-route-stops.yaml
+
+  - include:
+      file: db/changelog/changes/005-create-trips.yaml
+
+  - include:
+      file: db/changelog/changes/006-add-driver-license-columns.yaml
+
+  - include:
+      file: db/changelog/changes/007-add-vehicle-version.yaml
+
+  - include:
+      file: db/changelog/changes/008-create-rollback-demo.yaml

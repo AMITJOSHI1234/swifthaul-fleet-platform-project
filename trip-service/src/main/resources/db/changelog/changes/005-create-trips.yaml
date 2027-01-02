@@ -1,0 +1,104 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 005
+      author: amit
+      changes:
+        - createTable:
+            tableName: trips
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: reference
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: vehicle_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_trips_vehicle
+                    references: vehicles(id)
+
+              - column:
+                  name: driver_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_trips_driver
+                    references: drivers(id)
+
+              - column:
+                  name: route_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_trips_route
+                    references: routes(id)
+
+              - column:
+                  name: status
+                  type: VARCHAR(30)
+                  defaultValue: PLANNED
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: planned_start
+                  type: DATETIME
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: actual_start
+                  type: DATETIME
+
+              - column:
+                  name: actual_end
+                  type: DATETIME
+
+              - column:
+                  name: start_odometer
+                  type: BIGINT
+
+              - column:
+                  name: end_odometer
+                  type: BIGINT
+
+              - column:
+                  name: distance_km
+                  type: BIGINT
+
+              - column:
+                  name: idempotency_key
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+
+        - createIndex:
+            tableName: trips
+            indexName: idx_trip_vehicle_status
+            columns:
+              - column:
+                  name: vehicle_id
+              - column:
+                  name: status
+
+        - createIndex:
+            tableName: trips
+            indexName: idx_trip_driver_status
+            columns:
+              - column:
+                  name: driver_id
+              - column:
+                  name: status

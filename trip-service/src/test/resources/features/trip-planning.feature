@@ -14,3 +14,4 @@ Feature: Trip Planning
       And a route exists
       When I plan a trip
       Then trip planning should fail
+

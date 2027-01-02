@@ -1,0 +1,16 @@
+
+services:
+  trip-service:
+    image: swifthaul-trip-service:1.0
+    container_name: swifthaul-trip-container
+    ports:
+      - "8081:8081"
+    environment:
+      DB_URL: jdbc:mysql://host.docker.internal:3306/swifthaul_trips
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SPRING_SQL_INIT_MODE: never
+      SPRING_ACTIVEMQ_BROKER_URL: tcp://host.docker.internal:61616
+    restart: unless-stopped
+
+  

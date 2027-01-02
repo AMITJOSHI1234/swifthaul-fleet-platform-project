@@ -5,6 +5,7 @@ import com.swifthaul.trip.repository.DriverRepository;
 import com.swifthaul.trip.repository.RouteRepository;
 import com.swifthaul.trip.repository.TripRepository;
 import com.swifthaul.trip.repository.VehicleRepository;
+import com.swifthaul.trip.service.TripRuleException;
 import com.swifthaul.trip.service.TripService;
 import com.swifthaul.trip.web.dto.TripResponse;
 import io.cucumber.java.en.And;
@@ -128,4 +129,8 @@ public class TripStepDefinitions {
                 )
         );
     }
+
+
+
+
 }

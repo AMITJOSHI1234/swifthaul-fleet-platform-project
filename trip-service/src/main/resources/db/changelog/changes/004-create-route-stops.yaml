@@ -1,0 +1,47 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 004
+      author: amit
+      changes:
+        - createTable:
+            tableName: route_stops
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: place
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: stop_order
+                  type: INT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: distance_from_previous_km
+                  type: INT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: route_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_route_stops_route
+                    references: routes(id)
+
+        - addUniqueConstraint:
+            tableName: route_stops
+            columnNames: route_id, stop_order
+            constraintName: uk_route_stops_route_order

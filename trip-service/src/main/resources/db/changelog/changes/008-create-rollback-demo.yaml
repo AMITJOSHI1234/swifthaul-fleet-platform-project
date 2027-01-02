@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008
+      author: amit
+      changes:
+        - createTable:
+            tableName: rollback_demo
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: message
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+      rollback:
+        - dropTable:
+            tableName: rollback_demo

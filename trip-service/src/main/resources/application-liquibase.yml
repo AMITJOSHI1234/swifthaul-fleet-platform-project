@@ -1,0 +1,27 @@
+spring:
+  config:
+    activate:
+      on-profile: liquibase
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/swifthaul_trips_liquibase
+    username: root
+    password: root
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  sql:
+    init:
+      mode: never
+
+  logging:
+    level:
+      liquibase: DEBUG
+      liquibase.changelog: DEBUG
+      org.springframework.boot.autoconfigure.liquibase: DEBUG
